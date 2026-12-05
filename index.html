@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คลังข้อมูลดิจิทัล โรงเรียนบ้านอีง่องหนองผงหนองบั่ว</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Sarabun', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-blue-900 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- โลโก้โรงเรียนจาก Google Drive -->
+        <img 
+          src="https://drive.google.com/thumbnail?id=1RyR-Zoug1rsXLDFtHvZE6PQWLZvvojpA&sz=w500" 
+          alt="โลโก้โรงเรียนบ้านอีง่องหนองผงหนองบั่ว" 
+          referrerpolicy="no-referrer"
+          class="w-14 h-14 bg-white rounded-full p-1 object-contain shadow-sm">
+        <div>
+          <h1 class="text-lg md:text-xl font-bold leading-tight">โรงเรียนบ้านอีง่องหนองผงหนองบั่ว</h1>
+          <p class="text-xs md:text-sm text-blue-200">สำนักงานเขตพื้นที่การศึกษาประถมศึกษาร้อยเอ็ด เขต 1</p>
+        </div>
+      </div>
+
+      <!-- สถานะการล็อกอิน -->
+      <div id="userStatus" class="hidden items-center gap-3 text-sm">
+        <span id="userNameDisplay" class="hidden sm:inline bg-blue-800 px-3 py-1 rounded-full"></span>
+        <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          ออกจากระบบ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow flex items-center justify-center p-6">
+    <div class="max-w-3xl w-full text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-2">ระบบคลังข้อมูลและสารสนเทศ</h2>
+      <p class="text-slate-500 mb-8">กรุณาเลือกระบบที่ต้องการเข้าใช้งาน (สำหรับบุคลากรภายในโรงเรียน)</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- ปุ่มที่ 1: คลังข้อมูล -->
+        <button onclick="handleMenuClick('repository')"
+          class="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 hover:border-blue-500 transition text-left flex flex-col items-center text-center">
+          <div class="w-16 h-16 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition text-3xl">
+            📂
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">คลังข้อมูล</h3>
+          <p class="text-sm text-slate-500">จัดเก็บเอกสาร สื่อการสอน แผนการสอน และข้อมูลสารสนเทศโรงเรียน</p>
+          <span class="mt-5 inline-block bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-xl group-hover:bg-blue-800 transition">
+            เข้าสู่ระบบคลังข้อมูล
+          </span>
+        </button>
+
+        <!-- ปุ่มที่ 2: ระบบประชุมอบรม -->
+        <button onclick="handleMenuClick('meeting')"
+          class="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 hover:border-indigo-500 transition text-left flex flex-col items-center text-center">
+          <div class="w-16 h-16 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition text-3xl">
+            📋
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">ระบบประชุมอบรม</h3>
+          <p class="text-sm text-slate-500">บันทึกการประชุม รายงานการอบรม และเอกสารประกอบการพัฒนาตนเอง</p>
+          <span class="mt-5 inline-block bg-indigo-700 text-white text-sm font-semibold px-5 py-2 rounded-xl group-hover:bg-indigo-800 transition">
+            เข้าสู่ระบบประชุมอบรม
+          </span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-center py-4 text-xs">
+    © 2569 โรงเรียนบ้านอีง่องหนองผงหนองบั่ว | สพป.ร้อยเอ็ด เขต 1
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-bold text-slate-800">ยืนยันตัวตนเข้าใช้งาน</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+
+      <form id="loginForm" onsubmit="submitLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">ชื่อผู้ใช้ (Username)</label>
+          <input type="text" id="username" required
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+          <input type="password" id="password" required
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <p id="errorMsg" class="text-red-600 text-sm hidden"></p>
+
+        <button type="submit" id="submitBtn"
+          class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-lg transition">
+          เข้าสู่ระบบ
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // URL Web App ระบบล็อกอิน (เชื่อมต่อเรียบร้อยแล้ว)
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyktddwYEeQ6tlD77aUPiOzLJ1ZFwTmfBPdsanoXYuIGakhejuR4gZ-_3w1LjFuqoL/exec";
+
+    let pendingMenuKey = null;
+
+    window.addEventListener("DOMContentLoaded", updateUIStatus);
+
+    function updateUIStatus() {
+      const savedUser = sessionStorage.getItem("portal_user");
+      const statusEl = document.getElementById("userStatus");
+      const nameEl = document.getElementById("userNameDisplay");
+
+      if (savedUser) {
+        nameEl.textContent = "👤 " + savedUser;
+        statusEl.classList.remove("hidden");
+        statusEl.classList.add("flex");
+      } else {
+        statusEl.classList.add("hidden");
+        statusEl.classList.remove("flex");
+      }
+    }
+
+    function handleMenuClick(menuKey) {
+      const savedLinks = sessionStorage.getItem("portal_links");
+      if (savedLinks) {
+        const links = JSON.parse(savedLinks);
+        if (links[menuKey]) {
+          window.open(links[menuKey], "_blank");
+          return;
+        }
+      }
+      pendingMenuKey = menuKey;
+      document.getElementById("errorMsg").classList.add("hidden");
+      document.getElementById("loginForm").reset();
+      const modal = document.getElementById("loginModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("username").focus();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("loginModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function submitLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+      const submitBtn = document.getElementById("submitBtn");
+
+      errorMsg.classList.add("hidden");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "กำลังตรวจสอบสิทธิ์...";
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ username, password })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          sessionStorage.setItem("portal_user", result.name);
+          sessionStorage.setItem("portal_links", JSON.stringify(result.links));
+          updateUIStatus();
+          closeModal();
+
+          if (pendingMenuKey && result.links[pendingMenuKey]) {
+            window.open(result.links[pendingMenuKey], "_blank");
+          } else {
+            alert("ไม่พบลิงก์ปลายทางของเมนูนี้");
+          }
+        } else {
+          errorMsg.textContent = result.message || "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+          errorMsg.classList.remove("hidden");
+        }
+      } catch (err) {
+        errorMsg.textContent = "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาตรวจสอบการตั้งค่า Deploy";
+        errorMsg.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "เข้าสู่ระบบ";
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("portal_user");
+      sessionStorage.removeItem("portal_links");
+      updateUIStatus();
+    }
+  </script>
+</body>
+</html>
