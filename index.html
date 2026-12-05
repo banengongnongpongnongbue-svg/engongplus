@@ -63,7 +63,7 @@
       <p class="text-slate-500 mb-8">กรุณาเลือกระบบที่ต้องการเข้าใช้งาน (สำหรับบุคลากรภายในโรงเรียน)</p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- ปุ่มที่ 1: คลังข้อมูล -->
+        <!-- ปุ่มที่ 1: คลังข้อมูล (ต้องล็อกอิน) -->
         <button onclick="handleMenuClick('repository')"
           class="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 hover:border-blue-500 transition text-left flex flex-col items-center text-center">
           <div class="w-16 h-16 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition text-3xl">
@@ -76,8 +76,9 @@
           </span>
         </button>
 
-        <!-- ปุ่มที่ 2: ระบบประชุมอบรม -->
-        <button onclick="handleMenuClick('meeting')"
+        <!-- ปุ่มที่ 2: ระบบประชุมอบรม (เปิดลิงก์ตรง ไม่ต้องล็อกอินหน้านี้) -->
+        <a href="https://script.google.com/macros/s/AKfycbzAQVGmAITuQ93Xh5tKqJOI5Iaic2aOCKt5fcnvfBgvo9-3R40BPA6VA91PiYqq1Vdjhg/exec"
+          target="_blank" rel="noopener noreferrer"
           class="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 hover:border-indigo-500 transition text-left flex flex-col items-center text-center">
           <div class="w-16 h-16 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition text-3xl">
             📋
@@ -87,7 +88,7 @@
           <span class="mt-5 inline-block bg-indigo-700 text-white text-sm font-semibold px-5 py-2 rounded-xl group-hover:bg-indigo-800 transition">
             เข้าสู่ระบบประชุมอบรม
           </span>
-        </button>
+        </a>
       </div>
     </div>
   </main>
