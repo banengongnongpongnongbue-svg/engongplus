@@ -23,6 +23,7 @@
   <meta property="og:image" content="https://drive.google.com/thumbnail?id=1RyR-Zoug1rsXLDFtHvZE6PQWLZvvojpA&sz=w500">
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Sarabun', sans-serif; }
@@ -128,7 +129,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-grow flex items-center justify-center px-4 sm:px-6 py-12">
+  <main class="flex-grow flex flex-col items-center justify-center px-4 sm:px-6 py-12">
     <div class="max-w-6xl w-full">
 
       <!-- Hero Title -->
@@ -146,7 +147,7 @@
       </div>
 
       <!-- 7 Menu Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
 
         <!-- เมนูที่ 1: คลังข้อมูล (ต้องล็อกอิน) -->
         <button onclick="handleMenuClick('repository')"
@@ -176,6 +177,7 @@
         <!-- เมนูที่ 2: ระบบประชุมอบรม (เปิดลิงก์ตรง) -->
         <a href="https://script.google.com/macros/s/AKfycbzAQVGmAITuQ93Xh5tKqJOI5Iaic2aOCKt5fcnvfBgvo9-3R40BPA6VA91PiYqq1Vdjhg/exec"
           target="_blank" rel="noopener noreferrer"
+          onclick="recordStat('meeting')"
           class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-indigo-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-indigo-500 to-violet-500"></div>
 
@@ -199,6 +201,7 @@
         <!-- เมนูที่ 3: หนังสือราชการ (เปิดลิงก์ตรง) -->
         <a href="https://script.google.com/a/macros/roiet1.go.th/s/AKfycbxvPaKPvazSC6_6QudcFAv9xm17SbjB9L_UiPWk1Mxls7AFCs9blgy5HevG5MoJ8AoLoQ/exec"
           target="_blank" rel="noopener noreferrer"
+          onclick="recordStat('official_doc')"
           class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-500 to-teal-400"></div>
 
@@ -223,6 +226,7 @@
         <!-- เมนูที่ 4: ระบบบันทึกการแปรงฟัน (เปิดลิงก์ตรง) -->
         <a href="https://script.google.com/a/macros/roiet1.go.th/s/AKfycbwMqViPB1sVX_563NAP6NKUk8If5e8ZFSKln5QSOkXlQJ5QbdMUbrgs6IrLK8GEAr9E/exec"
           target="_blank" rel="noopener noreferrer"
+          onclick="recordStat('brushing')"
           class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-cyan-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-cyan-500 to-sky-400"></div>
 
@@ -246,6 +250,7 @@
         <!-- เมนูที่ 5: ระบบบันทึกการดื่มนม (เปิดลิงก์ตรง) -->
         <a href="https://script.google.com/macros/s/AKfycbxVuukj9F3-V7pVMFJOkJ0he4Qtm-wYpeJ4hWcn1yewYY7dtxaNz8lihzcGmlVYohhf/exec"
           target="_blank" rel="noopener noreferrer"
+          onclick="recordStat('milk')"
           class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-amber-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 to-orange-400"></div>
 
@@ -270,6 +275,7 @@
         <!-- เมนูที่ 6: บันทึกการมาเรียน (เปิดลิงก์ตรง) -->
         <a href="https://script.google.com/macros/s/AKfycbxPd1vqx-9DfOw88ANr19BdRnDMBySnY0eoD5_e-IQt39leCz0zrFLyaegtGcixTQiH/exec"
           target="_blank" rel="noopener noreferrer"
+          onclick="recordStat('attendance')"
           class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-rose-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-rose-500 to-pink-500"></div>
 
@@ -294,6 +300,7 @@
         <!-- เมนูที่ 7: ระบบบันทึกเกียรติบัตรครูและบุคลากร (เปิดลิงก์ตรง) -->
         <a href="https://script.google.com/a/macros/roiet1.go.th/s/AKfycbw1HubM4jF9JHb8JIS6AjyaA_A46iyWZapVVARQ2xeZ-_D-kIEXwFVSr7ed7JgWkI6ZzQ/exec"
           target="_blank" rel="noopener noreferrer"
+          onclick="recordStat('certificate')"
           class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-purple-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-500 to-fuchsia-500"></div>
 
@@ -315,6 +322,74 @@
         </a>
 
       </div>
+
+      <!-- ส่วนแสดงสถิติการเข้าชมเว็บไซต์และการใช้งานระบบ -->
+      <section class="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-6 mb-6 border-b border-slate-100">
+          <div>
+            <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              สถิติการเข้าชมเว็บไซต์และการเข้าใช้งานระบบ
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ข้อมูลการเข้าชมหน้าพอร์ทัลและสัดส่วนการเข้าใช้งานแต่ละระบบงานแบบเรียลไทม์</p>
+          </div>
+          <span class="text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
+            อัปเดตอัตโนมัติ
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- ฝั่งซ้าย: ตัวเลขสรุปยอด -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- กล่องนับคนเข้าชมเว็บ -->
+            <div class="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white rounded-2xl p-5 shadow-lg shadow-blue-500/20 flex items-center justify-between">
+              <div>
+                <p class="text-blue-200 text-xs font-medium mb-1">ยอดผู้เข้าชมเว็บไซต์ทั้งหมด</p>
+                <div class="flex items-baseline gap-2">
+                  <span id="pageViewsCount" class="text-3xl sm:text-4xl font-bold tracking-tight">...</span>
+                  <span class="text-sm text-blue-200">ครั้ง</span>
+                </div>
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center">
+                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- กล่องยอดคลิกเข้าใช้งานระบบรวม -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <p class="text-slate-500 text-xs font-medium mb-1">ยอดคลิกเข้าใช้งานระบบย่อยรวม</p>
+                <div class="flex items-baseline gap-2">
+                  <span id="totalSystemClicks" class="text-2xl sm:text-3xl font-bold text-slate-800">...</span>
+                  <span class="text-sm text-slate-500">ครั้ง</span>
+                </div>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- รายการจำนวนครั้งแต่ละระบบ -->
+            <div id="statsListContainer" class="grid grid-cols-2 gap-2 text-xs pt-1">
+              <!-- สร้างรายการอัตโนมัติด้วย JS -->
+            </div>
+          </div>
+
+          <!-- ฝั่งขวา: แผนภูมิวงกลม -->
+          <div class="lg:col-span-7 flex flex-col items-center justify-center">
+            <div class="relative w-full max-w-md h-72 sm:h-80">
+              <canvas id="usagePieChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -360,10 +435,139 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyktddwYEeQ6tlD77aUPiOzLJ1ZFwTmfBPdsanoXYuIGakhejuR4gZ-_3w1LjFuqoL/exec";
 
+    const SYSTEM_ITEMS = [
+      { key: "repository", label: "คลังข้อมูล", color: "#3b82f6" },
+      { key: "meeting", label: "ระบบประชุมอบรม", color: "#6366f1" },
+      { key: "official_doc", label: "หนังสือราชการ", color: "#10b981" },
+      { key: "brushing", label: "ระบบบันทึกการแปรงฟัน", color: "#06b6d4" },
+      { key: "milk", label: "ระบบบันทึกการดื่มนม", color: "#f59e0b" },
+      { key: "attendance", label: "บันทึกการมาเรียน", color: "#f43f5e" },
+      { key: "certificate", label: "บันทึกเกียรติบัตรฯ", color: "#a855f7" }
+    ];
+
     let pendingMenuKey = null;
+    let pieChartInstance = null;
 
-    window.addEventListener("DOMContentLoaded", updateUIStatus);
+    window.addEventListener("DOMContentLoaded", () => {
+      updateUIStatus();
+      initStats();
+    });
 
+    // --- ส่วนจัดการสถิติและแผนภูมิวงกลม ---
+    async function initStats() {
+      const hasCountedVisit = sessionStorage.getItem("portal_visited");
+      if (!hasCountedVisit) {
+        sessionStorage.setItem("portal_visited", "1");
+        await recordStat("page_views");
+      } else {
+        try {
+          const res = await fetch(SCRIPT_URL);
+          const data = await res.json();
+          if (data.stats) {
+            renderStatsUI(data.stats);
+          }
+        } catch (err) {
+          console.error("โหลดสถิติไม่สำเร็จ:", err);
+        }
+      }
+    }
+
+    async function recordStat(key) {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "record_stat", key })
+        });
+        const result = await res.json();
+        if (result.success && result.stats) {
+          renderStatsUI(result.stats);
+        }
+      } catch (err) {
+        console.error("บันทึกสถิติไม่สำเร็จ:", err);
+      }
+    }
+
+    function renderStatsUI(stats) {
+      const pageViews = stats.page_views ? Number(stats.page_views.count) : 0;
+      document.getElementById("pageViewsCount").textContent = pageViews.toLocaleString("th-TH");
+
+      const labels = [];
+      const counts = [];
+      const colors = [];
+      let totalClicks = 0;
+
+      const listContainer = document.getElementById("statsListContainer");
+      listContainer.innerHTML = "";
+
+      SYSTEM_ITEMS.forEach(item => {
+        const count = stats[item.key] ? Number(stats[item.key].count) : 0;
+        labels.push(item.label);
+        counts.push(count);
+        colors.push(item.color);
+        totalClicks += count;
+
+        listContainer.innerHTML += `
+          <div class="flex items-center justify-between bg-slate-50/80 border border-slate-100 rounded-xl px-3 py-2">
+            <span class="flex items-center gap-1.5 text-slate-600 truncate">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${item.color}"></span>
+              <span class="truncate">${item.label}</span>
+            </span>
+            <span class="font-bold text-slate-800 ml-2">${count.toLocaleString("th-TH")}</span>
+          </div>
+        `;
+      });
+
+      document.getElementById("totalSystemClicks").textContent = totalClicks.toLocaleString("th-TH");
+
+      const ctx = document.getElementById("usagePieChart").getContext("2d");
+      if (pieChartInstance) {
+        pieChartInstance.destroy();
+      }
+
+      const hasData = totalClicks > 0;
+      pieChartInstance = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: hasData ? labels : ["ยังไม่มีข้อมูลการเข้าใช้งาน"],
+          datasets: [{
+            data: hasData ? counts : [1],
+            backgroundColor: hasData ? colors : ["#e2e8f0"],
+            borderWidth: 2,
+            borderColor: "#ffffff",
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "58%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                font: { family: "'Sarabun', sans-serif", size: 12 },
+                padding: 14,
+                usePointStyle: true,
+                pointStyle: "circle"
+              }
+            },
+            tooltip: {
+              enabled: hasData,
+              callbacks: {
+                label: function(context) {
+                  const val = context.parsed || 0;
+                  const pct = totalClicks > 0 ? ((val / totalClicks) * 100).toFixed(1) : 0;
+                  return ` ${context.label}: ${val.toLocaleString("th-TH")} ครั้ง (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // --- ส่วนจัดการล็อกอิน ---
     function updateUIStatus() {
       const savedUser = sessionStorage.getItem("portal_user");
       const statusEl = document.getElementById("userStatus");
@@ -384,6 +588,7 @@
       if (savedLinks) {
         const links = JSON.parse(savedLinks);
         if (links[menuKey]) {
+          recordStat(menuKey);
           window.open(links[menuKey], "_blank");
           return;
         }
@@ -430,6 +635,7 @@
           closeModal();
 
           if (pendingMenuKey && result.links[pendingMenuKey]) {
+            recordStat(pendingMenuKey);
             window.open(result.links[pendingMenuKey], "_blank");
           } else {
             alert("ไม่พบลิงก์ปลายทางของเมนูนี้");
