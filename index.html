@@ -79,7 +79,7 @@
 
   <!-- Header -->
   <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white shadow-lg sticky top-0 z-40 border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       
       <!-- ฝั่งซ้าย: โลโก้และชื่อโรงเรียน -->
       <div class="flex items-center gap-3.5">
@@ -129,16 +129,16 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-grow flex flex-col items-center justify-center px-4 sm:px-6 py-12">
-    <div class="max-w-6xl w-full">
+  <main class="flex-grow px-4 sm:px-6 py-10">
+    <div class="max-w-7xl mx-auto w-full">
 
       <!-- Hero Title -->
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-800 text-xs font-semibold tracking-wide mb-4 border border-blue-200/70 shadow-sm">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100/80 text-blue-800 text-xs font-semibold tracking-wide mb-3 border border-blue-200/70 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
           ระบบสารสนเทศเพื่อการบริหารจัดการสถานศึกษา
         </span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+        <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
           คลังข้อมูลโรงเรียนบ้านอีง่องหนองผงหนองบั่ว
         </h2>
         <p class="text-slate-500 text-sm sm:text-base">
@@ -146,212 +146,37 @@
         </p>
       </div>
 
-      <!-- 7 Menu Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+      <!-- แบ่ง 2 ฝั่ง: ซ้าย (สถิติ + แผนภูมิวงกลม) | ขวา (เมนูระบบงานทั้ง 7) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <!-- เมนูที่ 1: คลังข้อมูล (ต้องล็อกอิน) -->
-        <button onclick="handleMenuClick('repository')"
-          class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-blue-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-blue-500 to-sky-400"></div>
-          <span class="absolute top-4 right-4 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
-            🔒 ยืนยันตัวตน
-          </span>
-
-          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-sky-600 text-white flex items-center justify-center mb-6 shadow-lg shadow-blue-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
-            </svg>
+        <!-- ฝั่งซ้าย (4 คอลัมน์): สถิติการเข้าชมเว็บไซต์และการใช้งานระบบ -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md border border-slate-200/80">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                สถิติการใช้งานระบบ
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">ข้อมูลผู้เข้าชมและสัดส่วนการใช้งาน</p>
+            </div>
+            <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full shrink-0">
+              เรียลไทม์
+            </span>
           </div>
 
-          <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-blue-700 transition">คลังข้อมูล</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-7 flex-grow">
-            จัดเก็บเอกสาร สื่อการสอน แผนการสอน และข้อมูลสารสนเทศสำคัญของโรงเรียน
-          </p>
-
-          <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-md shadow-blue-500/20 group-hover:from-blue-700 group-hover:to-sky-700 transition">
-            เข้าสู่ระบบคลังข้อมูล
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </span>
-        </button>
-
-        <!-- เมนูที่ 2: ระบบประชุมอบรม (เปิดลิงก์ตรง) -->
-        <a href="https://script.google.com/macros/s/AKfycbzAQVGmAITuQ93Xh5tKqJOI5Iaic2aOCKt5fcnvfBgvo9-3R40BPA6VA91PiYqq1Vdjhg/exec"
-          target="_blank" rel="noopener noreferrer"
-          onclick="recordStat('meeting')"
-          class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-indigo-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-indigo-500 to-violet-500"></div>
-
-          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-            </svg>
-          </div>
-
-          <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-indigo-700 transition">ระบบประชุมอบรม</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-7 flex-grow">
-            บันทึกการประชุม รายงานการอบรม และเอกสารประกอบการพัฒนาตนเองของบุคลากร
-          </p>
-
-          <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-md shadow-indigo-500/20 group-hover:from-indigo-700 group-hover:to-violet-700 transition">
-            เข้าสู่ระบบประชุมอบรม
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </span>
-        </a>
-
-        <!-- เมนูที่ 3: หนังสือราชการ (เปิดลิงก์ตรง) -->
-        <a href="https://script.google.com/a/macros/roiet1.go.th/s/AKfycbxvPaKPvazSC6_6QudcFAv9xm17SbjB9L_UiPWk1Mxls7AFCs9blgy5HevG5MoJ8AoLoQ/exec"
-          target="_blank" rel="noopener noreferrer"
-          onclick="recordStat('official_doc')"
-          class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-500 to-teal-400"></div>
-
-          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-6 4h4"/>
-            </svg>
-          </div>
-
-          <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-emerald-700 transition">หนังสือราชการ</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-7 flex-grow">
-            ระบบงานสารบรรณ ทะเบียนหนังสือรับ-ส่ง คำสั่ง และประกาศของสถานศึกษา
-          </p>
-
-          <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-md shadow-emerald-500/20 group-hover:from-emerald-700 group-hover:to-teal-700 transition">
-            เข้าสู่ระบบหนังสือราชการ
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </span>
-        </a>
-
-        <!-- เมนูที่ 4: ระบบบันทึกการแปรงฟัน (เปิดลิงก์ตรง) -->
-        <a href="https://script.google.com/a/macros/roiet1.go.th/s/AKfycbwMqViPB1sVX_563NAP6NKUk8If5e8ZFSKln5QSOkXlQJ5QbdMUbrgs6IrLK8GEAr9E/exec"
-          target="_blank" rel="noopener noreferrer"
-          onclick="recordStat('brushing')"
-          class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-cyan-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-cyan-500 to-sky-400"></div>
-
-          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-500 text-white flex items-center justify-center mb-6 shadow-lg shadow-cyan-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-            </svg>
-          </div>
-
-          <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-cyan-700 transition">ระบบบันทึกการแปรงฟัน</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-7 flex-grow">
-            บันทึกและติดตามกิจกรรมการแปรงฟันหลังอาหารกลางวันของนักเรียน
-          </p>
-
-          <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-sky-500 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-md shadow-cyan-500/20 group-hover:from-cyan-700 group-hover:to-sky-600 transition">
-            เข้าสู่ระบบบันทึกการแปรงฟัน
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </span>
-        </a>
-
-        <!-- เมนูที่ 5: ระบบบันทึกการดื่มนม (เปิดลิงก์ตรง) -->
-        <a href="https://script.google.com/macros/s/AKfycbxVuukj9F3-V7pVMFJOkJ0he4Qtm-wYpeJ4hWcn1yewYY7dtxaNz8lihzcGmlVYohhf/exec"
-          target="_blank" rel="noopener noreferrer"
-          onclick="recordStat('milk')"
-          class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-amber-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 to-orange-400"></div>
-
-          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center mb-6 shadow-lg shadow-amber-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l1 4v12a2 2 0 01-2 2H9a2 2 0 01-2-2V7l1-4z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 11h10"/>
-            </svg>
-          </div>
-
-          <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-amber-700 transition">ระบบบันทึกการดื่มนม</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-7 flex-grow">
-            บันทึกและติดตามการดื่มนมโรงเรียนประจำวันของนักเรียนแต่ละระดับชั้น
-          </p>
-
-          <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-md shadow-amber-500/20 group-hover:from-amber-600 group-hover:to-orange-600 transition">
-            เข้าสู่ระบบบันทึกการดื่มนม
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </span>
-        </a>
-
-        <!-- เมนูที่ 6: บันทึกการมาเรียน (เปิดลิงก์ตรง) -->
-        <a href="https://script.google.com/macros/s/AKfycbxPd1vqx-9DfOw88ANr19BdRnDMBySnY0eoD5_e-IQt39leCz0zrFLyaegtGcixTQiH/exec"
-          target="_blank" rel="noopener noreferrer"
-          onclick="recordStat('attendance')"
-          class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-rose-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-rose-500 to-pink-500"></div>
-
-          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center mb-6 shadow-lg shadow-rose-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 11l2 2 4-4"/>
-            </svg>
-          </div>
-
-          <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-rose-700 transition">บันทึกการมาเรียน</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-7 flex-grow">
-            ระบบเช็กชื่อและบันทึกสถิติการมาเรียนประจำวันของนักเรียนแต่ละชั้นเรียน
-          </p>
-
-          <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-500 to-pink-600 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-md shadow-rose-500/20 group-hover:from-rose-600 group-hover:to-pink-700 transition">
-            เข้าสู่ระบบบันทึกการมาเรียน
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </span>
-        </a>
-
-        <!-- เมนูที่ 7: ระบบบันทึกเกียรติบัตรครูและบุคลากร (เปิดลิงก์ตรง) -->
-        <a href="https://script.google.com/a/macros/roiet1.go.th/s/AKfycbw1HubM4jF9JHb8JIS6AjyaA_A46iyWZapVVARQ2xeZ-_D-kIEXwFVSr7ed7JgWkI6ZzQ/exec"
-          target="_blank" rel="noopener noreferrer"
-          onclick="recordStat('certificate')"
-          class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-7 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-purple-400 transition-all duration-300 hover:-translate-y-2 text-center flex flex-col items-center overflow-hidden">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-500 to-fuchsia-500"></div>
-
-          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white flex items-center justify-center mb-6 shadow-lg shadow-purple-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
-            </svg>
-          </div>
-
-          <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-purple-700 transition">ระบบบันทึกเกียรติบัตรครูและบุคลากร</h3>
-          <p class="text-sm text-slate-500 leading-relaxed mb-7 flex-grow">
-            จัดเก็บและสืบค้นข้อมูลเกียรติบัตร รางวัล และผลงานของครูและบุคลากรทางการศึกษา
-          </p>
-
-          <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-md shadow-purple-500/20 group-hover:from-purple-700 group-hover:to-fuchsia-700 transition">
-            เข้าสู่ระบบบันทึกเกียรติบัตร
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </span>
-        </a>
-
-      </div>
-
-      <!-- ส่วนแสดงสถิติการเข้าชมเว็บไซต์และการใช้งานระบบ -->
-      <section class="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-6 mb-6 border-b border-slate-100">
-          <div>
-            <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              สถิติการเข้าชมเว็บไซต์และการเข้าใช้งานระบบ
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ข้อมูลการเข้าชมหน้าพอร์ทัลและสัดส่วนการเข้าใช้งานแต่ละระบบงานแบบเรียลไทม์</p>
-          </div>
-          <span class="text-xs font-medium text-slate-400 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
-            อัปเดตอัตโนมัติ
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- ฝั่งซ้าย: ตัวเลขสรุปยอด -->
-          <div class="lg:col-span-5 space-y-4">
+          <!-- ตัวเลขสรุปยอด 2 กล่อง -->
+          <div class="grid grid-cols-2 lg:grid-cols-1 gap-3 mb-5">
             <!-- กล่องนับคนเข้าชมเว็บ -->
-            <div class="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white rounded-2xl p-5 shadow-lg shadow-blue-500/20 flex items-center justify-between">
+            <div class="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white rounded-2xl p-4 shadow-md shadow-blue-500/20 flex items-center justify-between">
               <div>
-                <p class="text-blue-200 text-xs font-medium mb-1">ยอดผู้เข้าชมเว็บไซต์ทั้งหมด</p>
-                <div class="flex items-baseline gap-2">
-                  <span id="pageViewsCount" class="text-3xl sm:text-4xl font-bold tracking-tight">...</span>
-                  <span class="text-sm text-blue-200">ครั้ง</span>
+                <p class="text-blue-200 text-xs font-medium mb-0.5">ผู้เข้าชมเว็บไซต์</p>
+                <div class="flex items-baseline gap-1.5">
+                  <span id="pageViewsCount" class="text-2xl sm:text-3xl font-bold tracking-tight">...</span>
+                  <span class="text-xs text-blue-200">ครั้ง</span>
                 </div>
               </div>
-              <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center">
-                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                   <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                 </svg>
@@ -359,36 +184,217 @@
             </div>
 
             <!-- กล่องยอดคลิกเข้าใช้งานระบบรวม -->
-            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 flex items-center justify-between">
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between">
               <div>
-                <p class="text-slate-500 text-xs font-medium mb-1">ยอดคลิกเข้าใช้งานระบบย่อยรวม</p>
-                <div class="flex items-baseline gap-2">
+                <p class="text-slate-500 text-xs font-medium mb-0.5">เข้าใช้งานระบบรวม</p>
+                <div class="flex items-baseline gap-1.5">
                   <span id="totalSystemClicks" class="text-2xl sm:text-3xl font-bold text-slate-800">...</span>
-                  <span class="text-sm text-slate-500">ครั้ง</span>
+                  <span class="text-xs text-slate-500">ครั้ง</span>
                 </div>
               </div>
-              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
                   <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
                 </svg>
               </div>
             </div>
+          </div>
 
-            <!-- รายการจำนวนครั้งแต่ละระบบ -->
-            <div id="statsListContainer" class="grid grid-cols-2 gap-2 text-xs pt-1">
+          <!-- แผนภูมิวงกลม -->
+          <div class="relative w-full h-60 mb-5">
+            <canvas id="usagePieChart"></canvas>
+          </div>
+
+          <!-- รายการจำนวนครั้งแต่ละระบบ -->
+          <div class="border-t border-slate-100 pt-4">
+            <p class="text-xs font-semibold text-slate-500 mb-2.5">รายละเอียดจำนวนครั้งรายระบบ</p>
+            <div id="statsListContainer" class="space-y-1.5 text-xs">
               <!-- สร้างรายการอัตโนมัติด้วย JS -->
             </div>
           </div>
+        </aside>
 
-          <!-- ฝั่งขวา: แผนภูมิวงกลม -->
-          <div class="lg:col-span-7 flex flex-col items-center justify-center">
-            <div class="relative w-full max-w-md h-72 sm:h-80">
-              <canvas id="usagePieChart"></canvas>
-            </div>
+        <!-- ฝั่งขวา (8 คอลัมน์): 7 Menu Cards -->
+        <section class="lg:col-span-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+            <!-- เมนูที่ 1: คลังข้อมูล (ต้องล็อกอิน) -->
+            <button onclick="handleMenuClick('repository')"
+              class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-blue-400 transition-all duration-300 hover:-translate-y-1.5 text-center flex flex-col items-center overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-blue-500 to-sky-400"></div>
+              <span class="absolute top-4 right-4 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+                🔒 ยืนยันตัวตน
+              </span>
+
+              <div class="w-18 h-18 w-[4.5rem] h-[4.5rem] rounded-2xl bg-gradient-to-br from-blue-500 to-sky-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-blue-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-800 mb-1.5 group-hover:text-blue-700 transition">คลังข้อมูล</h3>
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 flex-grow">
+                จัดเก็บเอกสาร สื่อการสอน แผนการสอน และข้อมูลสารสนเทศสำคัญของโรงเรียน
+              </p>
+
+              <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-sky-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-blue-500/20 group-hover:from-blue-700 group-hover:to-sky-700 transition">
+                เข้าสู่ระบบคลังข้อมูล
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </span>
+            </button>
+
+            <!-- เมนูที่ 2: ระบบประชุมอบรม (เปิดลิงก์ตรง) -->
+            <a href="https://script.google.com/macros/s/AKfycbzAQVGmAITuQ93Xh5tKqJOI5Iaic2aOCKt5fcnvfBgvo9-3R40BPA6VA91PiYqq1Vdjhg/exec"
+              target="_blank" rel="noopener noreferrer"
+              onclick="recordStat('meeting')"
+              class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-indigo-400 transition-all duration-300 hover:-translate-y-1.5 text-center flex flex-col items-center overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-indigo-500 to-violet-500"></div>
+
+              <div class="w-[4.5rem] h-[4.5rem] rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-800 mb-1.5 group-hover:text-indigo-700 transition">ระบบประชุมอบรม</h3>
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 flex-grow">
+                บันทึกการประชุม รายงานการอบรม และเอกสารประกอบการพัฒนาตนเองของบุคลากร
+              </p>
+
+              <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-indigo-500/20 group-hover:from-indigo-700 group-hover:to-violet-700 transition">
+                เข้าสู่ระบบประชุมอบรม
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </span>
+            </a>
+
+            <!-- เมนูที่ 3: หนังสือราชการ (เปิดลิงก์ตรง) -->
+            <a href="https://script.google.com/a/macros/roiet1.go.th/s/AKfycbxvPaKPvazSC6_6QudcFAv9xm17SbjB9L_UiPWk1Mxls7AFCs9blgy5HevG5MoJ8AoLoQ/exec"
+              target="_blank" rel="noopener noreferrer"
+              onclick="recordStat('official_doc')"
+              class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-emerald-400 transition-all duration-300 hover:-translate-y-1.5 text-center flex flex-col items-center overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-500 to-teal-400"></div>
+
+              <div class="w-[4.5rem] h-[4.5rem] rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-emerald-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-6 4h4"/>
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-800 mb-1.5 group-hover:text-emerald-700 transition">หนังสือราชการ</h3>
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 flex-grow">
+                ระบบงานสารบรรณ ทะเบียนหนังสือรับ-ส่ง คำสั่ง และประกาศของสถานศึกษา
+              </p>
+
+              <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-emerald-500/20 group-hover:from-emerald-700 group-hover:to-teal-700 transition">
+                เข้าสู่ระบบหนังสือราชการ
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </span>
+            </a>
+
+            <!-- เมนูที่ 4: ระบบบันทึกการแปรงฟัน (เปิดลิงก์ตรง) -->
+            <a href="https://script.google.com/a/macros/roiet1.go.th/s/AKfycbwMqViPB1sVX_563NAP6NKUk8If5e8ZFSKln5QSOkXlQJ5QbdMUbrgs6IrLK8GEAr9E/exec"
+              target="_blank" rel="noopener noreferrer"
+              onclick="recordStat('brushing')"
+              class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-cyan-400 transition-all duration-300 hover:-translate-y-1.5 text-center flex flex-col items-center overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-cyan-500 to-sky-400"></div>
+
+              <div class="w-[4.5rem] h-[4.5rem] rounded-2xl bg-gradient-to-br from-cyan-500 to-sky-500 text-white flex items-center justify-center mb-5 shadow-lg shadow-cyan-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-800 mb-1.5 group-hover:text-cyan-700 transition">ระบบบันทึกการแปรงฟัน</h3>
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 flex-grow">
+                บันทึกและติดตามกิจกรรมการแปรงฟันหลังอาหารกลางวันของนักเรียน
+              </p>
+
+              <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-sky-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-cyan-500/20 group-hover:from-cyan-700 group-hover:to-sky-600 transition">
+                เข้าสู่ระบบบันทึกการแปรงฟัน
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </span>
+            </a>
+
+            <!-- เมนูที่ 5: ระบบบันทึกการดื่มนม (เปิดลิงก์ตรง) -->
+            <a href="https://script.google.com/macros/s/AKfycbxVuukj9F3-V7pVMFJOkJ0he4Qtm-wYpeJ4hWcn1yewYY7dtxaNz8lihzcGmlVYohhf/exec"
+              target="_blank" rel="noopener noreferrer"
+              onclick="recordStat('milk')"
+              class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-amber-400 transition-all duration-300 hover:-translate-y-1.5 text-center flex flex-col items-center overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 to-orange-400"></div>
+
+              <div class="w-[4.5rem] h-[4.5rem] rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center mb-5 shadow-lg shadow-amber-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l1 4v12a2 2 0 01-2 2H9a2 2 0 01-2-2V7l1-4z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 11h10"/>
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-800 mb-1.5 group-hover:text-amber-700 transition">ระบบบันทึกการดื่มนม</h3>
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 flex-grow">
+                บันทึกและติดตามการดื่มนมโรงเรียนประจำวันของนักเรียนแต่ละระดับชั้น
+              </p>
+
+              <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-amber-500/20 group-hover:from-amber-600 group-hover:to-orange-600 transition">
+                เข้าสู่ระบบบันทึกการดื่มนม
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </span>
+            </a>
+
+            <!-- เมนูที่ 6: บันทึกการมาเรียน (เปิดลิงก์ตรง) -->
+            <a href="https://script.google.com/macros/s/AKfycbxPd1vqx-9DfOw88ANr19BdRnDMBySnY0eoD5_e-IQt39leCz0zrFLyaegtGcixTQiH/exec"
+              target="_blank" rel="noopener noreferrer"
+              onclick="recordStat('attendance')"
+              class="group relative bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-rose-400 transition-all duration-300 hover:-translate-y-1.5 text-center flex flex-col items-center overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-rose-500 to-pink-500"></div>
+
+              <div class="w-[4.5rem] h-[4.5rem] rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-rose-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 11l2 2 4-4"/>
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-800 mb-1.5 group-hover:text-rose-700 transition">บันทึกการมาเรียน</h3>
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 flex-grow">
+                ระบบเช็กชื่อและบันทึกสถิติการมาเรียนประจำวันของนักเรียนแต่ละชั้นเรียน
+              </p>
+
+              <span class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-500 to-pink-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-rose-500/20 group-hover:from-rose-600 group-hover:to-pink-700 transition">
+                เข้าสู่ระบบบันทึกการมาเรียน
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </span>
+            </a>
+
+            <!-- เมนูที่ 7: ระบบบันทึกเกียรติบัตรครูและบุคลากร (เปิดลิงก์ตรง) -->
+            <a href="https://script.google.com/a/macros/roiet1.go.th/s/AKfycbw1HubM4jF9JHb8JIS6AjyaA_A46iyWZapVVARQ2xeZ-_D-kIEXwFVSr7ed7JgWkI6ZzQ/exec"
+              target="_blank" rel="noopener noreferrer"
+              onclick="recordStat('certificate')"
+              class="sm:col-span-2 group relative bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-purple-400 transition-all duration-300 hover:-translate-y-1.5 text-center flex flex-col items-center overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-purple-500 to-fuchsia-500"></div>
+
+              <div class="w-[4.5rem] h-[4.5rem] rounded-2xl bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-purple-500/30 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                </svg>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-800 mb-1.5 group-hover:text-purple-700 transition">ระบบบันทึกเกียรติบัตรครูและบุคลากร</h3>
+              <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6 flex-grow max-w-lg">
+                จัดเก็บและสืบค้นข้อมูลเกียรติบัตร รางวัล และผลงานของครูและบุคลากรทางการศึกษา
+              </p>
+
+              <span class="w-full sm:w-auto sm:min-w-[260px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-sm font-semibold px-6 py-2.5 rounded-xl shadow-md shadow-purple-500/20 group-hover:from-purple-700 group-hover:to-fuchsia-700 transition">
+                เข้าสู่ระบบบันทึกเกียรติบัตร
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </span>
+            </a>
+
           </div>
-        </div>
-      </section>
+        </section>
+
+      </div>
 
     </div>
   </main>
@@ -508,12 +514,12 @@
         totalClicks += count;
 
         listContainer.innerHTML += `
-          <div class="flex items-center justify-between bg-slate-50/80 border border-slate-100 rounded-xl px-3 py-2">
-            <span class="flex items-center gap-1.5 text-slate-600 truncate">
+          <div class="flex items-center justify-between bg-slate-50/90 border border-slate-100 rounded-xl px-3 py-2">
+            <span class="flex items-center gap-2 text-slate-600 truncate">
               <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${item.color}"></span>
               <span class="truncate">${item.label}</span>
             </span>
-            <span class="font-bold text-slate-800 ml-2">${count.toLocaleString("th-TH")}</span>
+            <span class="font-bold text-slate-800 ml-2">${count.toLocaleString("th-TH")} ครั้ง</span>
           </div>
         `;
       });
@@ -544,13 +550,7 @@
           cutout: "58%",
           plugins: {
             legend: {
-              position: "bottom",
-              labels: {
-                font: { family: "'Sarabun', sans-serif", size: 12 },
-                padding: 14,
-                usePointStyle: true,
-                pointStyle: "circle"
-              }
+              display: false
             },
             tooltip: {
               enabled: hasData,
